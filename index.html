@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="bg" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>RED SOFTWARE TEAM LTD (RST) — Сайтове, Приложения, Ботове, Чатове & AI</title>
+  <meta name="description" content="RED SOFTWARE TEAM LTD (RST): Уебсайтове, iOS/Android/Windows/Linux приложения, бизнес ботове, Tor и секретни чатове, AI интелекти и хостинг с мониторинг." />
+  <meta name="keywords" content="RED SOFTWARE TEAM LTD, RST, уебсайт, мобилно приложение, iOS, Android, бизнес бот, секретен чат, Tor, AI, хостинг" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="RED SOFTWARE TEAM LTD (RST) — Софтуер, Приложения, Ботове & AI" />
+  <meta property="og:description" content="Брутални решения за бизнеса: сайтове, приложения за iOS/Android/PC, ботове, секретни чатове, AI системи и разсрочване със 100% одобрение." />
+  <meta property="og:type" content="website" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "RED SOFTWARE TEAM LTD",
+      "alternateName": "RST",
+      "telephone": ["+359879101752", "+359879813928"],
+      "email": "danizz600r@gmail.com",
+      "sameAs": [
+        "https://marauder-aku.onrender.com/",
+        "https://redsecretchat.onrender.com/"
+      ]
+    }
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#07070b',
+            carbon: '#0d0e14',
+            crimson: '#dc2626',
+            blood: '#991b1b'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --bg-base: #07070b;
+      --bg-card: rgba(15, 16, 24, 0.84);
+      --border-soft: rgba(255, 255, 255, 0.08);
+      --border-red: rgba(220, 38, 38, 0.36);
+    }
+
+    body {
+      background-color: var(--bg-base);
+      color: #f4f4f6;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      overflow-x: hidden;
+      padding-bottom: 92px;
+    }
+
+    .scene-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 16% 12%, rgba(220, 38, 38, 0.14), transparent 40%),
+        radial-gradient(circle at 84% 18%, rgba(153, 27, 27, 0.12), transparent 42%),
+        radial-gradient(circle at 50% 82%, rgba(56, 189, 248, 0.05), transparent 48%),
+        linear-gradient(180deg, #07070b 0%, #0b0c12 52%, #060609 100%);
+    }
+
+    .scene-grid {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: radial-gradient(ellipse at center, black 35%, transparent 88%);
+    }
+
+    .starfield {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .star {
+      position: absolute;
+      border-radius: 9999px;
+      background: #ffffff;
+      animation: twinkle var(--dur, 5s) ease-in-out infinite var(--delay, 0s);
+    }
+
+    .star.red {
+      background: #f87171;
+    }
+
+    .star.ice {
+      background: #bae6fd;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: var(--min-o, 0.12); transform: scale(0.9); }
+      50% { opacity: var(--max-o, 0.55); transform: scale(1.2); }
+    }
+
+    .content-layer {
+      position: relative;
+      z-index: 1;
+    }
+
+    .rst-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      backdrop-filter: blur(12px);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .rst-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-red);
+      box-shadow: 0 14px 36px rgba(220, 38, 38, 0.14);
+    }
+
+    .neon-red-glow {
+      box-shadow: 0 0 28px rgba(220, 38, 38, 0.28);
+    }
+
+    .mobile-dock {
+      padding-bottom: max(10px, env(safe-area-inset-bottom));
+    }
+  </style>
+</head>
+<body>
+  <div class="scene-backdrop"></div>
+  <div class="scene-grid"></div>
+  <div id="starfield" class="starfield" aria-hidden="true"></div>
+
+  <div class="content-layer">
+    <!-- Навигация -->
+    <header class="sticky top-0 z-40 border-b border-white/10 bg-obsidian/80 backdrop-blur-xl">
+      <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
+        <a href="#top" class="flex items-center gap-3 group">
+          <div class="flex h-11 w-11 items-center justify-center rounded-xl border border-red-500/40 bg-gradient-to-br from-red-600/30 via-red-950/70 to-black shadow-lg shadow-red-900/30">
+            <svg class="h-7 w-7 text-red-500" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M24 3L41 10V23C41 33.6 33.8 42.1 24 45C14.2 42.1 7 33.6 7 23V10L24 3Z" stroke="currentColor" stroke-width="2.4" fill="rgba(220,38,38,0.12)" />
+              <path d="M14 16H21.5C24.5 16 26.5 17.7 26.5 20.3C26.5 22.4 25.2 24 23.1 24.5L27 31H22.8L19.4 25H17.5V31H14V16ZM17.5 19V22.2H21.2C22.4 22.2 23.1 21.5 23.1 20.6C23.1 19.7 22.4 19 21.2 19H17.5Z" fill="#ffffff" />
+              <path d="M29 18.5C29 16.8 30.7 15.7 33.2 15.7C35.5 15.7 37.2 16.7 37.5 18.7H34.2C34 18.1 33.6 17.9 33 17.9C32.3 17.9 32 18.2 32 18.7C32 21.3 37.8 20.6 37.8 25.6C37.8 28.4 35.6 30.2 32.8 30.2C30.1 30.2 28.4 28.7 28.2 26.4H31.6C31.7 27.2 32.2 27.6 33 27.6C33.8 27.6 34.4 27.1 34.4 26.3C34.4 23.5 29 24.4 29 18.5Z" fill="#ef4444" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-base font-black tracking-wider text-white sm:text-lg">RED SOFTWARE TEAM</span>
+              <span class="rounded bg-red-600/20 px-1.5 py-0.5 text-[10px] font-bold tracking-widest text-red-400 border border-red-500/30">LTD • RST</span>
+            </div>
+            <p class="text-[11px] text-zinc-400">Уеб • Приложения • Ботове • Чатове • AI</p>
+          </div>
+        </a>
+
+        <nav class="hidden items-center gap-5 text-sm font-medium text-zinc-300 lg:flex">
+          <a href="#services" class="hover:text-red-400 transition">Услуги</a>
+          <a href="#pricing" class="hover:text-red-400 transition">Цени & Пакети</a>
+          <a href="#apps-access" class="hover:text-red-400 transition">Приложения</a>
+          <a href="#secret-chat" class="hover:text-red-400 transition">Секретен Чат</a>
+          <a href="#ai-suite" class="hover:text-red-400 transition">AI Интелекти</a>
+          <a href="#hosting" class="hover:text-red-400 transition">Хостинг</a>
+          <a href="#calculator" class="rounded-lg bg-red-600 px-3.5 py-2 font-semibold text-white hover:bg-red-500 transition">Калкулатор</a>
+        </nav>
+
+        <button id="menuBtn" class="rounded-lg border border-white/15 p-2 text-zinc-200 hover:border-red-500/50 lg:hidden" aria-label="Отвори меню">
+          <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="mobileMenu" class="hidden border-t border-white/10 bg-obsidian/95 px-4 py-4 lg:hidden">
+        <div class="flex flex-col gap-3 text-sm font-medium text-zinc-200">
+          <a href="#services" class="py-1 hover:text-red-400">Услуги</a>
+          <a href="#pricing" class="py-1 hover:text-red-400">Цени, Пакети & Изплащане</a>
+          <a href="#apps-access" class="py-1 hover:text-red-400">Достъп до Приложенията</a>
+          <a href="#secret-chat" class="py-1 hover:text-red-400">Tor & Секретни Чатове</a>
+          <a href="#ai-suite" class="py-1 hover:text-red-400">AI Интелекти</a>
+          <a href="#hosting" class="py-1 hover:text-red-400">Хостинг & Мониторинг</a>
+          <a href="#calculator" class="mt-1 rounded-lg bg-red-600 px-4 py-2.5 text-center font-semibold text-white">Калкулатор за Оферта</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <section id="top" class="mx-auto max-w-7xl px-4 pt-12 pb-16 sm:px-6 lg:pt-16">
+      <div class="grid items-center gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-7">
+          <div class="mb-4 inline-flex flex-wrap items-center gap-2 rounded-full border border-red-500/30 bg-red-950/30 px-3.5 py-1.5 text-xs font-semibold text-red-300">
+            <span>PROMO</span>
+            <span class="text-zinc-500">•</span>
+            <span>БЕЗПЛАТЕН 24/7 RENDER ХОСТИНГ ЗА МСП</span>
+            <span class="text-zinc-500">•</span>
+            <span>100% ОДОБРЕНИЕ НА ИЗПЛАЩАНЕ</span>
+          </div>
+
+          <h1 class="text-4xl font-black leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-6xl">
+            БРУТАЛЕН СОФТУЕР, САЙТОВЕ, ПРИЛОЖЕНИЯ И <span class="text-red-500">AI СИСТЕМИ</span> БЕЗ ИЗЛИШНА СЛОЖНОТИЯ
+          </h1>
+
+          <p class="mt-5 max-w-2xl text-base leading-relaxed text-zinc-300 sm:text-lg">
+            <strong>RED SOFTWARE TEAM LTD (RST)</strong> прави работещи уебсайтове, <strong>iOS, Android, Windows и Linux</strong> приложения, бизнес ботове с безплатен хостинг, <strong>Tor сайтове и секретни чатове</strong>, софтуер по поръчка и собствени <strong>AI интелекти</strong>. Ясни цени на народен праг и пълна автоматизация.
+          </p>
+
+          <div class="mt-7 flex flex-wrap gap-3">
+            <a href="#apps-access" class="neon-red-glow inline-flex items-center justify-center rounded-xl bg-red-600 px-5 py-3.5 text-sm font-bold text-white hover:bg-red-500 transition">
+              Достъп до Приложенията
+            </a>
+            <a href="#calculator" class="inline-flex items-center justify-center rounded-xl border border-red-500/40 bg-red-950/30 px-5 py-3.5 text-sm font-bold text-red-200 hover:bg-red-900/40 transition">
+              Изчисли Цена
+            </a>
+            <a href="tel:0879101752" class="inline-flex items-center justify-center rounded-xl border border-white/15 bg-white/5 px-5 py-3.5 text-sm font-bold text-white hover:border-red-500/50 transition">
+              Обади се: 0879 101 752
+            </a>
+          </div>
+
+          <div class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            <div class="rst-card rounded-xl p-3.5">
+              <div class="text-xs text-zinc-400">Уебсайтове</div>
+              <div class="mt-1 text-lg font-extrabold text-white">от 60 €</div>
+            </div>
+            <div class="rst-card rounded-xl p-3.5">
+              <div class="text-xs text-zinc-400">Ботове + Хост</div>
+              <div class="mt-1 text-lg font-extrabold text-red-400">FREE 24/7</div>
+            </div>
+            <div class="rst-card rounded-xl p-3.5">
+              <div class="text-xs text-zinc-400">Разсрочване</div>
+              <div class="mt-1 text-lg font-extrabold text-white">100% Одобрение</div>
+            </div>
+            <div class="rst-card rounded-xl p-3.5">
+              <div class="text-xs text-zinc-400">Мониторинг Хост</div>
+              <div class="mt-1 text-lg font-extrabold text-red-400">Февруари 2027</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RST Емблема и бърз център -->
+        <div class="lg:col-span-5">
+          <div class="rst-card rounded-2xl border-red-500/30 p-6 sm:p-7">
+            <div class="flex items-center justify-between border-b border-white/10 pb-4">
+              <div class="flex items-center gap-3.5">
+                <div class="flex h-16 w-16 items-center justify-center rounded-2xl border border-red-500/50 bg-gradient-to-br from-red-600/30 via-zinc-950 to-black">
+                  <svg class="h-11 w-11 text-red-500" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M32 4L55 13.5V31C55 45.2 45.3 56.5 32 60C18.7 56.5 9 45.2 9 31V13.5L32 4Z" stroke="currentColor" stroke-width="3" fill="rgba(220,38,38,0.14)" />
+                    <path d="M17 21H27.5C31.5 21 34 23.2 34 26.8C34 29.6 32.3 31.7 29.5 32.4L34.8 42H29.2L24.7 34H22V42H17V21ZM22 25V29.8H27C28.6 29.8 29.5 28.9 29.5 27.5C29.5 26 28.6 25 27 25H22Z" fill="#ffffff" />
+                    <path d="M37.5 24.5C37.5 22 39.8 20.5 43.2 20.5C46.4 20.5 48.7 22 49.1 24.7H44.6C44.3 23.8 43.8 23.5 43 23.5C42 23.5 41.5 24 41.5 24.7C41.5 28.2 49.5 27.2 49.5 34.1C49.5 37.8 46.5 40.3 42.7 40.3C39 40.3 36.7 38.2 36.4 35.1H41C41.2 36.2 41.8 36.8 42.9 36.8C44 36.8 44.8 36.1 44.8 35C44.8 31.2 37.5 32.5 37.5 24.5Z" fill="#ef4444" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="text-xs font-bold uppercase tracking-widest text-red-400">Официална Емблема</div>
+                  <div class="text-2xl font-black text-white">RST • CORE</div>
+                  <div class="text-xs text-zinc-400">RED SOFTWARE TEAM LTD</div>
+                </div>
+              </div>
+              <span class="rounded-full bg-emerald-500/15 px-2.5 py-1 text-xs font-semibold text-emerald-300 border border-emerald-500/30">ONLINE</span>
+            </div>
+
+            <div class="mt-5 space-y-3 text-sm">
+              <div class="flex items-center justify-between rounded-xl bg-white/[0.03] px-4 py-3 border border-white/5">
+                <span class="text-zinc-300">Платформи за приложения</span>
+                <span class="font-bold text-white">iOS • Android • Win • Linux</span>
+              </div>
+              <div class="flex items-center justify-between rounded-xl bg-white/[0.03] px-4 py-3 border border-white/5">
+                <span class="text-zinc-300">Секретен чат &amp; Tor</span>
+                <span class="font-bold text-red-400">REDSECRETCHAT</span>
+              </div>
+              <div class="flex items-center justify-between rounded-xl bg-white/[0.03] px-4 py-3 border border-white/5">
+                <span class="text-zinc-300">AI Ядро</span>
+                <span class="font-bold text-white">MARAUDER-AKU / 9.3 QUANTUM</span>
+              </div>
+            </div>
+
+            <div class="mt-5 grid grid-cols-2 gap-3">
+              <a href="https://redsecretchat.onrender.com/" target="_blank" rel="noopener" class="rounded-xl bg-red-600 px-3.5 py-2.5 text-center text-xs font-bold text-white hover:bg-red-500 transition">
+                Отвори REDSECRETCHAT
+              </a>
+              <a href="https://marauder-aku.onrender.com/" target="_blank" rel="noopener" class="rounded-xl border border-white/15 bg-white/5 px-3.5 py-2.5 text-center text-xs font-bold text-white hover:border-red-500/50 transition">
+                MARAUDER-AKU AI
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Услуги -->
+    <section id="services" class="mx-auto max-w-7xl px-4 py-14 sm:px-6">
+      <div class="mb-10 max-w-3xl">
+        <span class="text-xs font-bold uppercase tracking-widest text-red-400">Какво правим</span>
+        <h2 class="mt-2 text-3xl font-black text-white sm:text-4xl">Пълен арсенал за бизнеса ти</h2>
+        <p class="mt-3 text-zinc-300">Обяснено направо и ясно: взимаш работещ инструмент, който носи клиенти, спестява време и върви без да се чудиш какво става под капака.</p>
+      </div>
+
+      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div class="rst-card rounded-2xl p-6">
+          <div class="text-xs font-bold uppercase tracking-wider text-red-400">01 • УЕБСАЙТОВЕ &amp; МАГАЗИНИ</div>
+          <h3 class="mt-2 text-xl font-bold text-white">Сайтове, които продават</h3>
+          <p class="mt-2.5 text-sm leading-relaxed text-zinc-300">Едностранични визитки, фирмени сайтове за майстори и услуги, каталози и онлайн магазини с поръчки + базово SEO. Бързо зареждане и ясни бутони за връзка.</p>
+        </div>
+
+        <div class="rst-card rounded-2xl p-6">
+          <div class="text-xs font-bold uppercase tracking-wider text-red-400">02 • iOS, ANDROID, WINDOWS &amp; LINUX</div>
+          <h3 class="mt-2 text-xl font-bold text-white">Мобилни и Десктоп Приложения</h3>
+          <p class="mt-2.5 text-sm leading-relaxed text-zinc-300">Собствено приложение за <strong>iOS</strong> и <strong>Android</strong> в ръката на клиента + програми за <strong>Windows</strong> и <strong>Linux</strong> за поръчки, складове, клиенти и автоматизация.</p>
+        </div>
+
+        <div class="rst-card rounded-2xl p-6">
+          <div class="text-xs font-bold uppercase tracking-wider text-red-400">03 • АВТОМАТИЗАЦИЯ &amp; БОТОВЕ</div>
+          <h3 class="mt-2 text-xl font-bold text-white">Бизнес Ботове и Скриптове</h3>
+          <p class="mt-2.5 text-sm leading-relaxed text-zinc-300">Ботове, които приемат заявки, вадят информация, изпращат известия и автоматизират рутинната работа 24/7 — с <strong>безплатен хостинг на бота</strong> по промоцията.</p>
+        </div>
+
+        <div class="rst-card rounded-2xl p-6">
+          <div class="text-xs font-bold uppercase tracking-wider text-red-400">04 • TOR &amp; СЕКРЕТНИ ЧАТОВЕ</div>
+          <h3 class="mt-2 text-xl font-bold text-white">Секретни Чатове и Tor Сайтове</h3>
+          <p class="mt-2.5 text-sm leading-relaxed text-zinc-300">Изграждане на <strong>Tor (.onion) сайтове</strong> и приложения за секретни чатове с фокус върху дискретност и частна комуникация, включително директна връзка към <strong>REDSECRETCHAT</strong>.</p>
+        </div>
+
+        <div class="rst-card rounded-2xl p-6">
+          <div class="text-xs font-bold uppercase tracking-wider text-red-400">05 • СОФТУЕР ПО ПОРЪЧКА</div>
+          <h3 class="mt-2 text-xl font-bold text-white">Системи, Панели и Интеграции</h3>
+          <p class="mt-2.5 text-sm leading-relaxed text-zinc-300">Индивидуален софтуер по поръчка за бизнеса — админ панели, бази данни, вътрешни инструменти и автоматизации на етапи, без да те удря финансово наведнъж.</p>
+        </div>
+
+        <div class="rst-card rounded-2xl p-6">
+          <div class="text-xs font-bold uppercase tracking-wider text-red-400">06 • AI &amp; ХОСТИНГ С МОНИТОРИНГ</div>
+          <h3 class="mt-2 text-xl font-bold text-white">AI Интелекти и Наблюдение</h3>
+          <p class="mt-2.5 text-sm leading-relaxed text-zinc-300">Интеграция с нашите AI системи (<strong>MARAUDER-AKU</strong>, <strong>MARAUDER-KRAKEN</strong>, <strong>MODJO-DJODJIO-AI / DARKFIGHTER-AI</strong>, <strong>MARAUDER-9.3 QUANTUM</strong>) и хостинг с мониторинг от нас.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Достъп до Приложенията -->
+    <section id="apps-access" class="mx-auto max-w-7xl px-4 py-14 sm:px-6">
+      <div class="rst-card rounded-3xl border-red-500/35 p-6 sm:p-8">
+        <div class="flex flex-col justify-between gap-4 border-b border-white/10 pb-6 md:flex-row md:items-end">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-red-400">Пряк вход</span>
+            <h2 class="mt-1 text-3xl font-black text-white">Достъп до Приложенията на RST</h2>
+            <p class="mt-2 text-sm text-zinc-300">Отвори активните платформи веднага или поръчай приложение за iOS, Android, Windows, Linux и секретна комуникация.</p>
+          </div>
+          <a href="#calculator" class="inline-flex items-center justify-center rounded-xl bg-red-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-red-500 transition">
+            Заяви Приложение
+          </a>
+        </div>
+
+        <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div class="rounded-2xl border border-white/10 bg-black/40 p-4">
+            <div class="text-xs font-bold text-red-400">СЕКРЕТЕН ЧАТ APP</div>
+            <div class="mt-1 text-lg font-extrabold text-white">REDSECRETCHAT</div>
+            <p class="mt-1.5 text-xs text-zinc-400">Уеб, десктоп и мобилен достъп към секретния чат и бота на екипа.</p>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <a href="https://redsecretchat.onrender.com/" target="_blank" rel="noopener" class="rounded-lg bg-red-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-red-500">Отвори Чат</a>
+              <a href="https://t.me/redsecred_bot" target="_blank" rel="noopener" class="rounded-lg border border-white/15 px-3 py-1.5 text-xs font-bold text-zinc-200 hover:border-red-500/50">@redsecred_bot</a>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-white/10 bg-black/40 p-4">
+            <div class="text-xs font-bold text-red-400">AI ПРИЛОЖЕНИЕ</div>
+            <div class="mt-1 text-lg font-extrabold text-white">MARAUDER-AKU</div>
+            <p class="mt-1.5 text-xs text-zinc-400">Билдър и AI платформа с бърз уеб достъп и модулна архитектура.</p>
+            <div class="mt-4">
+              <a href="https://marauder-aku.onrender.com/" target="_blank" rel="noopener" class="inline-block rounded-lg bg-red-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-red-500">Отвори Билдъра</a>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-white/10 bg-black/40 p-4">
+            <div class="text-xs font-bold text-red-400">МОБИЛНИ &amp; ДЕСКТОП</div>
+            <div class="mt-1 text-lg font-extrabold text-white">iOS / Android / PC</div>
+            <p class="mt-1.5 text-xs text-zinc-400">Приложения за телефон, таблет, Windows и Linux по задание на клиента.</p>
+            <div class="mt-4">
+              <button type="button" onclick="selectPreset('Приложение / скрипт / бот (150 – 600 €)')" class="rounded-lg border border-red-500/40 bg-red-950/30 px-3 py-1.5 text-xs font-bold text-red-200 hover:bg-red-900/40">Поръчай App</button>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-white/10 bg-black/40 p-4">
+            <div class="text-xs font-bold text-red-400">TOR &amp; ЧАТ СИСТЕМИ</div>
+            <div class="mt-1 text-lg font-extrabold text-white">Onion &amp; Private Chat</div>
+            <p class="mt-1.5 text-xs text-zinc-400">Конфигурация на Tor сайтове и частни чат приложения за екипи.</p>
+            <div class="mt-4">
+              <button type="button" onclick="selectPreset('Tor Сайт / Секретен Чат (+60 €)')" class="rounded-lg border border-red-500/40 bg-red-950/30 px-3 py-1.5 text-xs font-bold text-red-200 hover:bg-red-900/40">Заяви Чат / Tor</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Секретни чатове & Tor -->
+    <section id="secret-chat" class="mx-auto max-w-7xl px-4 py-14 sm:px-6">
+      <div class="rst-card rounded-3xl p-6 sm:p-8">
+        <div class="grid items-center gap-8 lg:grid-cols-12">
+          <div class="lg:col-span-7">
+            <span class="text-xs font-bold uppercase tracking-widest text-red-400">Дискретност &amp; Комуникация</span>
+            <h2 class="mt-2 text-3xl font-black text-white">Tor Сайтове, Секретни Чатове и REDSECRETCHAT</h2>
+            <p class="mt-3 text-sm leading-relaxed text-zinc-300 sm:text-base">
+              Правим <strong>Tor сайтове</strong> и приложения за <strong>секретни чатове</strong> за клиенти и екипи, които държат на поверителността и независимата комуникация. Чатът на групата и платформата ни са налични на <strong>https://redsecretchat.onrender.com/</strong>, а заедно с AI интелектите ни и приложенията показваме пълен мащаб в индустрията.
+            </p>
+            <div class="mt-5 flex flex-wrap gap-3">
+              <a href="https://redsecretchat.onrender.com/" target="_blank" rel="noopener" class="rounded-xl bg-red-600 px-5 py-3 text-sm font-bold text-white hover:bg-red-500 transition">
+                Влез в redsecretchat.onrender.com
+              </a>
+              <a href="https://t.me/redsecred_bot" target="_blank" rel="noopener" class="rounded-xl border border-white/15 bg-white/5 px-5 py-3 text-sm font-bold text-white hover:border-red-500/50 transition">
+                Отвори @redsecred_bot
+              </a>
+            </div>
+          </div>
+          <div class="lg:col-span-5 space-y-3 text-sm">
+            <div class="rounded-xl border border-white/10 bg-black/40 p-4">
+              <div class="font-bold text-white">Секретен Чат &amp; Групов Канал</div>
+              <div class="mt-1 text-zinc-400">Бърз достъп през браузър, десктоп и мобилни решения на <span class="text-red-400">redsecretchat.onrender.com</span>.</div>
+            </div>
+            <div class="rounded-xl border border-white/10 bg-black/40 p-4">
+              <div class="font-bold text-white">Tor (.onion) Сайтове по Заявка</div>
+              <div class="mt-1 text-zinc-400">Изграждане и настройка на анонимни Tor услуги и частни комуникационни възли.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI Интелекти -->
+    <section id="ai-suite" class="mx-auto max-w-7xl px-4 py-14 sm:px-6">
+      <div class="mb-8">
+        <span class="text-xs font-bold uppercase tracking-widest text-red-400">Изкуствен Интелект</span>
+        <h2 class="mt-2 text-3xl font-black text-white sm:text-4xl">AI Интелектите на RED SOFTWARE TEAM LTD</h2>
+        <p class="mt-2 text-zinc-300">Директен вход към активния билдер и преглед на модулите, които разгръщаме в екосистемата на RST.</p>
+      </div>
+
+      <div class="grid gap-6 md:grid-cols-2">
+        <div class="rst-card rounded-2xl border-red-500/40 p-6">
+          <div class="flex items-center justify-between">
+            <span class="rounded bg-emerald-500/15 px-2.5 py-1 text-xs font-bold text-emerald-300 border border-emerald-500/30">АКТИВЕН</span>
+            <span class="text-xs text-zinc-400">AI Билдър</span>
+          </div>
+          <h3 class="mt-3 text-2xl font-black text-white">MARAUDER-AKU BUILDER</h3>
+          <p class="mt-2 text-sm text-zinc-300">Основният ни AI билдер и платформа за разработка и автоматизация. Закачаме следващите модули към него стъпка по стъпка.</p>
+          <a href="https://marauder-aku.onrender.com/" target="_blank" rel="noopener" class="mt-4 inline-flex items-center rounded-xl bg-red-600 px-4 py-2.5 text-xs font-bold text-white hover:bg-red-500 transition">
+            Отвори https://marauder-aku.onrender.com/
+          </a>
+        </div>
+
+        <div class="rst-card rounded-2xl p-6">
+          <div class="flex items-center justify-between">
+            <span class="rounded bg-red-600/20 px-2.5 py-1 text-xs font-bold text-red-300 border border-red-500/30">СЛЕДВАЩ ЕТАП • ЗАКАЧА СЕ КЪМ AKU</span>
+            <span class="text-xs text-zinc-400">Cyber Security</span>
+          </div>
+          <h3 class="mt-3 text-2xl font-black text-white">MARAUDER-KRAKEN CYBER SECURITY</h3>
+          <p class="mt-2 text-sm text-zinc-300">Модул за киберсигурност, проверки и защита — ще го изградим, качим и свържем директно към MARAUDER-AKU.</p>
+        </div>
+
+        <div class="rst-card rounded-2xl p-6">
+          <div class="flex items-center justify-between">
+            <span class="rounded bg-white/10 px-2.5 py-1 text-xs font-bold text-zinc-200 border border-white/15">ОПЦИЯ / РАЗРАБОТКА</span>
+            <span class="text-xs text-zinc-400">Chat AI</span>
+          </div>
+          <h3 class="mt-3 text-2xl font-black text-white">MODJO-DJODJIO-AI / DARKFIGHTER-AI</h3>
+          <p class="mt-2 text-sm text-zinc-300">Чат AI система с директен, остър и нестандартен характер — налична като опция в екосистемата на екипа.</p>
+        </div>
+
+        <div class="rst-card rounded-2xl border-amber-500/35 p-6">
+          <div class="flex items-center justify-between">
+            <span class="rounded bg-amber-500/15 px-2.5 py-1 text-xs font-bold text-amber-300 border border-amber-500/30">ПЛАТЕН • СВРЪХМОЩ</span>
+            <span class="text-xs text-zinc-400">Flagship AI</span>
+          </div>
+          <h3 class="mt-3 text-2xl font-black text-white">MARAUDER-9.3 QUANTUM</h3>
+          <p class="mt-2 text-sm text-zinc-300">Платеният модел от най-висок клас със свръхмощ и интелект за тежки задачи, комплексни логики и сериозни проекти.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Цени, Пакети и Изплащане -->
+    <section id="pricing" class="mx-auto max-w-7xl px-4 py-14 sm:px-6">
+      <div class="mb-10">
+        <span class="text-xs font-bold uppercase tracking-widest text-red-400">Народен праг за България</span>
+        <h2 class="mt-2 text-3xl font-black text-white sm:text-4xl">Цени, Пакети и Изплащане със 100% Одобрение</h2>
+        <p class="mt-2 max-w-3xl text-zinc-300">Ясни цени в евро (с ориентировъчни левове), два готови пакета и гъвкаво разсрочване със <strong>100% одобрение</strong>.</p>
+      </div>
+
+      <!-- Двата пакета -->
+      <div class="grid gap-6 md:grid-cols-2 mb-10">
+        <div class="rst-card rounded-2xl p-6 sm:p-7">
+          <div class="text-xs font-bold uppercase tracking-widest text-red-400">ПАКЕТ 01</div>
+          <h3 class="mt-1 text-2xl font-black text-white">Основен пакет</h3>
+          <div class="mt-2 text-2xl font-extrabold text-red-400">80 – 150 € <span class="text-sm font-normal text-zinc-400">(~155 – 295 лв.)</span></div>
+          <p class="mt-3 text-sm text-zinc-300">Бърз, читав сайт или базово решение за силен старт, без излишно надуване на цената.</p>
+        </div>
+
+        <div class="rst-card rounded-2xl border-red-500/45 p-6 sm:p-7">
+          <div class="text-xs font-bold uppercase tracking-widest text-red-400">ПАКЕТ 02</div>
+          <h3 class="mt-1 text-2xl font-black text-white">PRO пакет</h3>
+          <div class="mt-2 text-2xl font-extrabold text-red-400">200 – 450 € <span class="text-sm font-normal text-zinc-400">(~390 – 880 лв.)</span></div>
+          <p class="mt-3 text-sm text-zinc-300">Повече функционалности, админ/панел, бот/автоматизация или по-сериозен софтуерен модул на цена, която не плаши малкия бизнес.</p>
+        </div>
+      </div>
+
+      <!-- Детайлна ценова листа -->
+      <div class="grid gap-6 lg:grid-cols-2">
+        <div class="rst-card rounded-2xl p-6">
+          <h3 class="text-xl font-bold text-white">1. Уебсайтове (нисък / народен праг за БГ)</h3>
+          <ul class="mt-4 space-y-2.5 text-sm text-zinc-300">
+            <li class="flex justify-between gap-2 border-b border-white/5 pb-2">
+              <span>Едностраничен сайт / визитка</span>
+              <strong class="text-white text-right">60 – 150 € <span class="font-normal text-zinc-400">(~120 – 295 лв.)</span></strong>
+            </li>
+            <li class="flex justify-between gap-2 border-b border-white/5 pb-2">
+              <span>Фирмен сайт (малък бизнес / майстори / услуги + базово SEO)</span>
+              <strong class="text-white text-right">150 – 350 € <span class="font-normal text-zinc-400">(~295 – 685 лв.)</span></strong>
+            </li>
+            <li class="flex justify-between gap-2 border-b border-white/5 pb-2">
+              <span>По-разширен сайт / каталог / повече функции</span>
+              <strong class="text-white text-right">350 – 700 € <span class="font-normal text-zinc-400">(~685 – 1 370 лв.)</span></strong>
+            </li>
+            <li class="flex justify-between gap-2 border-b border-white/5 pb-2">
+              <span>По-прост онлайн магазин / сайт с поръчки</span>
+              <strong class="text-white text-right">300 – 750 € <span class="font-normal text-zinc-400">(~585 – 1 465 лв.)</span></strong>
+            </li>
+            <li class="flex justify-between gap-2">
+              <span>Месечна поддръжка / дребни промени (или символично при работа)</span>
+              <strong class="text-red-400 text-right">15 – 35 € / мес. <span class="font-normal text-zinc-400">(~30 – 68 лв./мес.)</span></strong>
+            </li>
+          </ul>
+        </div>
+
+        <div class="rst-card rounded-2xl p-6">
+          <h3 class="text-xl font-bold text-white">2. Приложения, софтуер и автоматизации</h3>
+          <ul class="mt-4 space-y-2.5 text-sm text-zinc-300">
+            <li class="flex justify-between gap-2 border-b border-white/5 pb-2">
+              <span>По-просто приложение / инструмент / скрипт / бот</span>
+              <strong class="text-white text-right">150 – 600 € <span class="font-normal text-zinc-400">(~295 – 1 175 лв.)</span></strong>
+            </li>
+            <li class="flex justify-between gap-2 border-b border-white/5 pb-2">
+              <span>По-сериозен софтуер (панели, бази, интеграции или AI — на етапи)</span>
+              <strong class="text-white text-right">600 – 2 000 € <span class="font-normal text-zinc-400">(~1 175 – 3 910 лв.)</span></strong>
+            </li>
+            <li class="flex justify-between gap-2">
+              <span>Почасова / на задача (или твърда цена за конкретна задача)</span>
+              <strong class="text-red-400 text-right">10 – 20 € / час <span class="font-normal text-zinc-400">(~20 – 39 лв./час)</span></strong>
+            </li>
+          </ul>
+
+          <div class="mt-5 rounded-xl border border-red-500/35 bg-red-950/25 p-4 text-xs sm:text-sm text-zinc-200">
+            <div class="font-extrabold text-red-400">ИЗПЛАЩАНЕ СЪС 100% ОДОБРЕНИЕ + ПРОМО УСЛОВИЕ ЗА 30 ДНИ</div>
+            <p class="mt-1.5 leading-relaxed">
+              Предлагаме опция за <strong>изплащане със 100% одобрение</strong>. По промоционалното условие сайтът / системата продължава да работи <strong>до 30 дни след просрочена вноска</strong>, след което системата го спира автоматично до уреждане на плащането.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Хостинг & Мониторинг -->
+    <section id="hosting" class="mx-auto max-w-7xl px-4 py-14 sm:px-6">
+      <div class="grid gap-6 md:grid-cols-2">
+        <div class="rst-card rounded-2xl border-emerald-500/30 p-6 sm:p-7">
+          <span class="rounded bg-emerald-500/15 px-2.5 py-1 text-xs font-bold text-emerald-300 border border-emerald-500/30">ПРОМОЦИЯ ЗА МСП</span>
+          <h3 class="mt-3 text-2xl font-black text-white">Безплатен 24/7 Хостинг през Render</h3>
+          <p class="mt-2.5 text-sm leading-relaxed text-zinc-300">
+            Пускаме промоция за <strong>безплатен 24/7 хостинг на приложения, ботове и сайтове през free плана на Render</strong> за малкия и средния бизнес — с брутална визия и автоматизация.
+          </p>
+        </div>
+
+        <div class="rst-card rounded-2xl border-red-500/35 p-6 sm:p-7">
+          <span class="rounded bg-red-600/20 px-2.5 py-1 text-xs font-bold text-red-300 border border-red-500/30">СТАРТ: ФЕВРУАРИ 2027 Г.</span>
+          <h3 class="mt-3 text-2xl font-black text-white">Хостинг + Мониторинг на Билдираните Приложения</h3>
+          <p class="mt-2.5 text-sm leading-relaxed text-zinc-300">
+            Услугата ни за хостинг и мониторинг не е като при никоя друга компания — има пълна <strong>поддръжка от нас</strong>. Не ти даваме просто хостинг табло и да си блъскаш главата, ако те хакнат или падне системата. <strong>Услугата за хостинга с мониторинг ще е активна от февруари 2027 г.</strong>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Калкулатор & Контакти -->
+    <section id="calculator" class="mx-auto max-w-7xl px-4 py-14 sm:px-6">
+      <div class="grid gap-8 lg:grid-cols-12">
+        <div class="lg:col-span-6 rst-card rounded-2xl p-6 sm:p-7">
+          <span class="text-xs font-bold uppercase tracking-widest text-red-400">Бърза сметка</span>
+          <h2 class="mt-1 text-2xl font-black text-white sm:text-3xl">Калкулатор за Оферта</h2>
+          <p class="mt-2 text-sm text-zinc-300">Избери опциите за твоя проект и виж ориентировъчния диапазон в евро и лева.</p>
+
+          <div id="calcOptions" class="mt-5 space-y-2.5 text-sm">
+            <label class="flex cursor-pointer items-center justify-between rounded-xl border border-white/10 bg-black/35 p-3 hover:border-red-500/40">
+              <span class="flex items-center gap-2.5">
+                <input type="checkbox" value="80" data-label="Основен пакет (80–150 €)" class="calc-item accent-red-600 h-4 w-4" checked />
+                <span>Основен пакет</span>
+              </span>
+              <span class="font-bold text-red-400">80 – 150 €</span>
+            </label>
+
+            <label class="flex cursor-pointer items-center justify-between rounded-xl border border-white/10 bg-black/35 p-3 hover:border-red-500/40">
+              <span class="flex items-center gap-2.5">
+                <input type="checkbox" value="200" data-label="PRO пакет (200–450 €)" class="calc-item accent-red-600 h-4 w-4" />
+                <span>PRO пакет</span>
+              </span>
+              <span class="font-bold text-red-400">200 – 450 €</span>
+            </label>
+
+            <label class="flex cursor-pointer items-center justify-between rounded-xl border border-white/10 bg-black/35 p-3 hover:border-red-500/40">
+              <span class="flex items-center gap-2.5">
+                <input type="checkbox" value="150" data-label="Приложение / скрипт / бот (150–600 €)" class="calc-item accent-red-600 h-4 w-4" />
+                <span>Приложение / бот (iOS, Android, Win, Linux)</span>
+              </span>
+              <span class="font-bold text-red-400">150 – 600 €</span>
+            </label>
+
+            <label class="flex cursor-pointer items-center justify-between rounded-xl border border-white/10 bg-black/35 p-3 hover:border-red-500/40">
+              <span class="flex items-center gap-2.5">
+                <input type="checkbox" value="60" data-label="Tor Сайт / Секретен Чат (+60 €)" class="calc-item accent-red-600 h-4 w-4" />
+                <span>Tor Сайт / Секретен Чат</span>
+              </span>
+              <span class="font-bold text-red-400">+60 €</span>
+            </label>
+
+            <label class="flex cursor-pointer items-center justify-between rounded-xl border border-white/10 bg-black/35 p-3 hover:border-red-500/40">
+              <span class="flex items-center gap-2.5">
+                <input type="checkbox" value="600" data-label="Софтуер по поръчка / AI система (600–2000 €)" class="calc-item accent-red-600 h-4 w-4" />
+                <span>Софтуер по поръчка / AI система</span>
+              </span>
+              <span class="font-bold text-red-400">600 – 2 000 €</span>
+            </label>
+          </div>
+
+          <div class="mt-5 rounded-2xl border border-red-500/35 bg-black/50 p-4">
+            <div class="text-xs text-zinc-400">Ориентировъчна сума от:</div>
+            <div id="calcTotalEur" class="mt-1 text-3xl font-black text-white">80 €</div>
+            <div id="calcTotalBgn" class="text-xs text-zinc-400">~156 лв. • Изплащане със 100% одобрение (30 дни промо гратис след просрочие)</div>
+            <button type="button" id="applyCalcBtn" class="mt-4 w-full rounded-xl bg-red-600 py-2.5 text-sm font-bold text-white hover:bg-red-500 transition">
+              Прехвърли избраното в заявката
+            </button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 rst-card rounded-2xl p-6 sm:p-7">
+          <span class="text-xs font-bold uppercase tracking-widest text-red-400">Директен контакт</span>
+          <h2 class="mt-1 text-2xl font-black text-white sm:text-3xl">Изпрати Заявка</h2>
+          <p class="mt-2 text-sm text-zinc-300">Пиши ни направо за сайт, приложение, бот, секретен чат, AI или разсрочване със 100% одобрение.</p>
+
+          <form id="leadForm" class="mt-5 space-y-4">
+            <div>
+              <label class="block text-xs font-semibold text-zinc-300 mb-1">Име / Фирма *</label>
+              <input id="leadName" type="text" required placeholder="Напр. Иван / Фирма ООД" class="w-full rounded-xl border border-white/15 bg-black/50 px-3.5 py-2.5 text-sm text-white focus:border-red-500 focus:outline-none" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-zinc-300 mb-1">Телефон / Viber / Telegram / Имейл *</label>
+              <input id="leadContact" type="text" required placeholder="Напр. 0879... или имейл" class="w-full rounded-xl border border-white/15 bg-black/50 px-3.5 py-2.5 text-sm text-white focus:border-red-500 focus:outline-none" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-zinc-300 mb-1">Схема на плащане</label>
+              <select id="leadPlan" class="w-full rounded-xl border border-white/15 bg-black/60 px-3.5 py-2.5 text-sm text-white focus:border-red-500 focus:outline-none">
+                <option value="Стандартно / На етапи">Стандартно / На етапи</option>
+                <option value="Изплащане със 100% одобрение (30 дни промо условие)">Изплащане със 100% одобрение (30 дни промо условие)</option>
+                <option value="Безплатен 24/7 Render хостинг промоция за МСП">Безплатен 24/7 Render хостинг промоция за МСП</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-zinc-300 mb-1">Детайли за проекта</label>
+              <textarea id="leadMessage" rows="3" placeholder="Какво искаш да направим..." class="w-full rounded-xl border border-white/15 bg-black/50 px-3.5 py-2.5 text-sm text-white focus:border-red-500 focus:outline-none"></textarea>
+            </div>
+
+            <button type="submit" class="w-full rounded-xl bg-red-600 py-3 text-sm font-bold text-white hover:bg-red-500 transition">
+              Изпрати Заявка към RED SOFTWARE TEAM LTD
+            </button>
+            <div id="formStatus" class="hidden rounded-xl border border-emerald-500/30 bg-emerald-950/30 p-3 text-xs text-emerald-200"></div>
+          </form>
+
+          <div class="mt-6 border-t border-white/10 pt-5 text-xs text-zinc-300 space-y-1.5">
+            <div>Обаждания: <a href="tel:0879101752" class="font-bold text-red-400 hover:underline">0879 101 752</a></div>
+            <div>Viber &amp; Telegram: <a href="tel:0879813928" class="font-bold text-red-400 hover:underline">0879 813 928</a></div>
+            <div>Имейл: <a href="mailto:danizz600r@gmail.com" class="font-bold text-red-400 hover:underline">danizz600r@gmail.com</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="border-t border-white/10 bg-black/60 py-8 text-center text-xs text-zinc-400">
+      <div class="mx-auto max-w-7xl px-4">
+        © 2026–2027 <strong>RED SOFTWARE TEAM LTD (RST)</strong>. Всички права запазени. Хостинг с мониторинг от февруари 2027 г.
+      </div>
+    </footer>
+  </div>
+
+  <!-- Фиксирана долна лента за бърза връзка на телефон, таблет и лаптоп -->
+  <div class="mobile-dock fixed inset-x-0 bottom-0 z-50 border-t border-red-500/30 bg-obsidian/95 px-3 pt-2.5 backdrop-blur-xl">
+    <div class="mx-auto grid max-w-4xl grid-cols-3 gap-2 text-center text-xs font-bold">
+      <a href="tel:0879101752" class="flex items-center justify-center rounded-xl bg-red-600 py-2.5 text-white hover:bg-red-500 transition">
+        Обади се (0879 101 752)
+      </a>
+      <a href="viber://chat?number=%2B359879813928" class="flex items-center justify-center rounded-xl border border-white/15 bg-white/10 py-2.5 text-white hover:border-red-500/50 transition">
+        Viber (0879 813 928)
+      </a>
+      <a href="https://t.me/+359879813928" target="_blank" rel="noopener" class="flex items-center justify-center rounded-xl border border-red-500/40 bg-red-950/40 py-2.5 text-red-200 hover:bg-red-900/50 transition">
+        Telegram (0879 813 928)
+      </a>
+    </div>
+  </div>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    if (menuBtn && mobileMenu) {
+      menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    }
+
+    // Фини звездички в тъмния фон зад текстовете
+    const starfield = document.getElementById('starfield');
+    if (starfield) {
+      const count = 65;
+      for (let i = 0; i < count; i++) {
+        const star = document.createElement('span');
+        const size = (Math.random() * 2 + 1).toFixed(1);
+        const variant = i % 9 === 0 ? 'red' : (i % 7 === 0 ? 'ice' : '');
+        star.className = `star ${variant}`.trim();
+        star.style.width = `${size}px`;
+        star.style.height = `${size}px`;
+        star.style.left = `${(Math.random() * 100).toFixed(2)}%`;
+        star.style.top = `${(Math.random() * 100).toFixed(2)}%`;
+        star.style.setProperty('--dur', `${(4 + Math.random() * 6).toFixed(1)}s`);
+        star.style.setProperty('--delay', `${(Math.random() * 5).toFixed(1)}s`);
+        star.style.setProperty('--min-o', `${(0.08 + Math.random() * 0.12).toFixed(2)}`);
+        star.style.setProperty('--max-o', `${(0.35 + Math.random() * 0.3).toFixed(2)}`);
+        starfield.appendChild(star);
+      }
+    }
+
+    const calcItems = document.querySelectorAll('.calc-item');
+    const calcTotalEur = document.getElementById('calcTotalEur');
+    const calcTotalBgn = document.getElementById('calcTotalBgn');
+    const applyCalcBtn = document.getElementById('applyCalcBtn');
+    const leadMessage = document.getElementById('leadMessage');
+
+    function updateCalc() {
+      let total = 0;
+      calcItems.forEach((item) => {
+        if (item.checked) total += Number(item.value || 0);
+      });
+      if (calcTotalEur) calcTotalEur.textContent = `от ${total} €`;
+      if (calcTotalBgn) {
+        const bgn = Math.round(total * 1.95583);
+        calcTotalBgn.textContent = `~${bgn} лв. • Изплащане със 100% одобрение (30 дни промо гратис след просрочие)`;
+      }
+    }
+
+    calcItems.forEach((item) => item.addEventListener('change', updateCalc));
+    updateCalc();
+
+    if (applyCalcBtn && leadMessage) {
+      applyCalcBtn.addEventListener('click', () => {
+        const selected = Array.from(calcItems)
+          .filter((i) => i.checked)
+          .map((i) => i.dataset.label);
+        leadMessage.value = `Избрани опции: ${selected.join(', ')} (${calcTotalEur.textContent}).`;
+        leadMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+    }
+
+    window.selectPreset = function (label) {
+      if (leadMessage) {
+        leadMessage.value = `Интересувам се от: ${label}`;
+        document.getElementById('calculator').scrollIntoView({ behavior: 'smooth' });
+      }
+    };
+
+    const leadForm = document.getElementById('leadForm');
+    const formStatus = document.getElementById('formStatus');
+    if (leadForm && formStatus) {
+      leadForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const payload = {
+          name: document.getElementById('leadName').value,
+          contact: document.getElementById('leadContact').value,
+          paymentPlan: document.getElementById('leadPlan').value,
+          message: leadMessage.value
+        };
+
+        try {
+          const res = await fetch('/api/inquiry', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (!res.ok) throw new Error('API error');
+          formStatus.className = 'rounded-xl border border-emerald-500/30 bg-emerald-950/30 p-3 text-xs text-emerald-200';
+          formStatus.textContent = 'Заявката е записана успешно. Можеш да се свържеш и директно на 0879 101 752 / 0879 813 928 или danizz600r@gmail.com.';
+          formStatus.classList.remove('hidden');
+          leadForm.reset();
+          updateCalc();
+        } catch {
+          formStatus.className = 'rounded-xl border border-red-500/30 bg-red-950/30 p-3 text-xs text-red-200';
+          formStatus.textContent = 'Ако отваряш файла локално без сървър, пусни "node server.js" или пиши директно на 0879 101 752 / danizz600r@gmail.com.';
+          formStatus.classList.remove('hidden');
+        }
+      });
+    }
+  </script>
+</body>
+</html>

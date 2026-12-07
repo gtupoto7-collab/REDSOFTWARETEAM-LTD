@@ -1,0 +1,12 @@
+{
+  "name": "redsoftwareteam-ltd",
+  "version": "1.0.0",
+  "description": "RED SOFTWARE TEAM LTD - Web, Mobile/Desktop Apps, Bots, Secret Chats, AI & Managed Hosting",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.1"
+  }
+}
