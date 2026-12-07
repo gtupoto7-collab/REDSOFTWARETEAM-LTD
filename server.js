@@ -5,6 +5,7 @@ const path = require('path');
 const app = express();
 const PORT = process.env.PORT || 3353;
 const LEADS_FILE = path.join(__dirname, 'leads.json');
+const BASE_URL = process.env.SITE_URL || 'https://redsoftwareteam-ltd.onrender.com';
 
 app.disable('x-powered-by');
 app.use(express.json({ limit: '64kb' }));
@@ -20,6 +21,27 @@ app.get('/health', (req, res) => {
   });
 });
 
+app.get('/robots.txt', (req, res) => {
+  res.type('text/plain; charset=utf-8').send([
+    'User-agent: *',
+    'Allow: /',
+    `Sitemap: ${BASE_URL}/sitemap.xml`
+  ].join('\n'));
+});
+
+app.get('/sitemap.xml', (req, res) => {
+  const today = new Date().toISOString().split('T')[0];
+  res.type('application/xml; charset=utf-8').send(`<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>${BASE_URL}/</loc>
+    <lastmod>${today}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+</urlset>`);
+});
+
 app.post('/api/inquiry', (req, res) => {
   const lead = {
     id: Date.now(),
@@ -32,7 +54,7 @@ app.post('/api/inquiry', (req, res) => {
   };
 
   if (!lead.name || !lead.contact) {
-    return res.status(400).json({ ok: false, error: 'Lipsvat ime ili kontakt.' });
+    return res.status(400).json({ ok: false, error: 'Липсват име или контакт.' });
   }
 
   let leads = [];
