@@ -5,7 +5,14 @@ const path = require('path');
 const app = express();
 const PORT = process.env.PORT || 3353;
 const LEADS_FILE = path.join(__dirname, 'leads.json');
-const BASE_URL = process.env.SITE_URL || 'https://redsoftwareteam-ltd.onrender.com';
+const BASE_URL = (process.env.SITE_URL || 'https://redsoftwareteam-ltd.onrender.com').replace(/\/+$/, '');
+
+const SEO_ROUTES = [
+  { path: '/', priority: '1.0', changefreq: 'weekly' },
+  { path: '/uslugi-saitove', priority: '0.9', changefreq: 'weekly' },
+  { path: '/botove-i-avtomatizaciya', priority: '0.9', changefreq: 'weekly' },
+  { path: '/prilozheniya-i-ai', priority: '0.9', changefreq: 'weekly' }
+];
 
 app.disable('x-powered-by');
 app.use(express.json({ limit: '64kb' }));
@@ -31,14 +38,16 @@ app.get('/robots.txt', (req, res) => {
 
 app.get('/sitemap.xml', (req, res) => {
   const today = new Date().toISOString().split('T')[0];
+  const urlsXml = SEO_ROUTES.map((r) => `  <url>
+    <loc>${BASE_URL}${r.path === '/' ? '/' : r.path}</loc>
+    <lastmod>${today}</lastmod>
+    <changefreq>${r.changefreq}</changefreq>
+    <priority>${r.priority}</priority>
+  </url>`).join('\n');
+
   res.type('application/xml; charset=utf-8').send(`<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>${BASE_URL}/</loc>
-    <lastmod>${today}</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
+${urlsXml}
 </urlset>`);
 });
 
